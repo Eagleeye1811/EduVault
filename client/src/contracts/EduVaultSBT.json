@@ -1,0 +1,224 @@
+{
+  "contractName": "EduVaultSBT",
+  "address": "0x6C4572e97D273F08e5443467b3627b7988e5b3aA",
+  "network": "sepolia",
+  "chainId": 11155111,
+  "deploymentTx": "",
+  "deployedBlock": 0,
+  "deployer": "0xcd1a6B2f01fEddF7520C0Eb3306027a2c6c4c730",
+  "abi": [
+    {
+      "inputs": [],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        { "indexed": true,  "internalType": "uint256", "name": "tokenId",     "type": "uint256" },
+        { "indexed": true,  "internalType": "address", "name": "student",     "type": "address" },
+        { "indexed": false, "internalType": "string",  "name": "degree",      "type": "string"  },
+        { "indexed": false, "internalType": "string",  "name": "institution", "type": "string"  }
+      ],
+      "name": "CertificateIssued",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        { "indexed": true, "internalType": "uint256", "name": "tokenId", "type": "uint256" }
+      ],
+      "name": "CertificateRevoked",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        { "indexed": true,  "internalType": "address", "name": "verifier",  "type": "address" },
+        { "indexed": true,  "internalType": "uint256", "name": "tokenId",   "type": "uint256" },
+        { "indexed": false, "internalType": "uint256", "name": "timestamp", "type": "uint256" }
+      ],
+      "name": "CertificateVerified",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        { "indexed": true,  "internalType": "address", "name": "institutionAddr", "type": "address" },
+        { "indexed": false, "internalType": "string",  "name": "name",           "type": "string"  }
+      ],
+      "name": "InstitutionRegistered",
+      "type": "event"
+    },
+    {
+      "inputs": [],
+      "name": "admin",
+      "outputs": [{ "internalType": "address", "name": "", "type": "address" }],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        { "internalType": "uint256", "name": "", "type": "uint256" }
+      ],
+      "name": "certificates",
+      "outputs": [
+        { "internalType": "uint256", "name": "tokenId",     "type": "uint256" },
+        { "internalType": "string",  "name": "studentName", "type": "string"  },
+        { "internalType": "string",  "name": "degree",      "type": "string"  },
+        { "internalType": "string",  "name": "institution", "type": "string"  },
+        { "internalType": "uint256", "name": "issueDate",   "type": "uint256" },
+        { "internalType": "bool",    "name": "isValid",     "type": "bool"    }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        { "internalType": "uint256", "name": "tokenId", "type": "uint256" }
+      ],
+      "name": "employerVerify",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        { "internalType": "address", "name": "student", "type": "address" }
+      ],
+      "name": "getStudentTokens",
+      "outputs": [{ "internalType": "uint256[]", "name": "", "type": "uint256[]" }],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getTotalCertificates",
+      "outputs": [{ "internalType": "uint256", "name": "", "type": "uint256" }],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        { "internalType": "address", "name": "", "type": "address" }
+      ],
+      "name": "institutions",
+      "outputs": [
+        { "internalType": "string",  "name": "name",         "type": "string"  },
+        { "internalType": "bool",    "name": "isAuthorized", "type": "bool"    },
+        { "internalType": "uint256", "name": "registeredAt", "type": "uint256" }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        { "internalType": "address", "name": "addr", "type": "address" }
+      ],
+      "name": "isAuthorizedInstitution",
+      "outputs": [{ "internalType": "bool", "name": "", "type": "bool" }],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        { "internalType": "address", "name": "student",     "type": "address" },
+        { "internalType": "string",  "name": "studentName", "type": "string"  },
+        { "internalType": "string",  "name": "degree",      "type": "string"  },
+        { "internalType": "string",  "name": "institution", "type": "string"  }
+      ],
+      "name": "issueCertificate",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        { "internalType": "uint256", "name": "", "type": "uint256" }
+      ],
+      "name": "ownerOf",
+      "outputs": [{ "internalType": "address", "name": "", "type": "address" }],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        { "internalType": "address", "name": "institutionAddr", "type": "address" },
+        { "internalType": "string",  "name": "name",           "type": "string"  }
+      ],
+      "name": "registerInstitution",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        { "internalType": "uint256", "name": "tokenId", "type": "uint256" }
+      ],
+      "name": "revokeCertificate",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        { "internalType": "address", "name": "", "type": "address" },
+        { "internalType": "uint256", "name": "", "type": "uint256" }
+      ],
+      "name": "studentTokens",
+      "outputs": [{ "internalType": "uint256", "name": "", "type": "uint256" }],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "tokenCounter",
+      "outputs": [{ "internalType": "uint256", "name": "", "type": "uint256" }],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        { "internalType": "address", "name": "to",      "type": "address" },
+        { "internalType": "uint256", "name": "tokenId", "type": "uint256" }
+      ],
+      "name": "transfer",
+      "outputs": [],
+      "stateMutability": "pure",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        { "internalType": "uint256", "name": "tokenId", "type": "uint256" }
+      ],
+      "name": "verifyCertificate",
+      "outputs": [
+        {
+          "components": [
+            { "internalType": "uint256", "name": "tokenId",     "type": "uint256" },
+            { "internalType": "string",  "name": "studentName", "type": "string"  },
+            { "internalType": "string",  "name": "degree",      "type": "string"  },
+            { "internalType": "string",  "name": "institution", "type": "string"  },
+            { "internalType": "uint256", "name": "issueDate",   "type": "uint256" },
+            { "internalType": "bool",    "name": "isValid",     "type": "bool"    }
+          ],
+          "internalType": "struct EduVaultSBT.Certificate",
+          "name": "",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        { "internalType": "address", "name": "", "type": "address" },
+        { "internalType": "uint256", "name": "", "type": "uint256" }
+      ],
+      "name": "verificationLog",
+      "outputs": [{ "internalType": "uint256", "name": "", "type": "uint256" }],
+      "stateMutability": "view",
+      "type": "function"
+    }
+  ]
+}

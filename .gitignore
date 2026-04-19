@@ -1,0 +1,10 @@
+# Hardhat
+artifacts/
+cache/
+node_modules/
+
+# Environment secrets — NEVER commit
+.env
+
+# macOS
+.DS_Store

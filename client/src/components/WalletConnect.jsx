@@ -4,7 +4,7 @@ import { shortAddr } from "../utils/web3";
 /**
  * Wallet connection bar — shows connect button or the connected address + balance.
  */
-export default function WalletConnect({ wallet, onConnect, connecting }) {
+export default function WalletConnect({ wallet, onConnect, onDisconnect, connecting }) {
   const isConnected = !!wallet?.address;
 
   return (
@@ -24,6 +24,13 @@ export default function WalletConnect({ wallet, onConnect, connecting }) {
               {shortAddr(wallet.address)}
             </span>
             <span className="wallet-bar__balance">{wallet.balance} ETH</span>
+            <button
+              className="btn btn--disconnect"
+              onClick={onDisconnect}
+              title="Disconnect wallet"
+            >
+              Disconnect
+            </button>
           </div>
         ) : (
           <button

@@ -34,6 +34,12 @@ export default function App() {
   // Wallet connection
   // ─────────────────────────────────────────────
 
+  const handleDisconnect = useCallback(() => {
+    setWallet(null);
+    setAdmin("");
+    setGlobalError("");
+  }, []);
+
   const handleConnect = useCallback(async () => {
     setConnecting(true);
     setGlobalError("");
@@ -93,6 +99,7 @@ export default function App() {
       <WalletConnect
         wallet={wallet}
         onConnect={handleConnect}
+        onDisconnect={handleDisconnect}
         connecting={connecting}
       />
 

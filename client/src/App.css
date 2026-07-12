@@ -569,7 +569,24 @@ code {
 .btn--full { width: 100%; }
 .btn--lg { padding: 0.85rem 1.75rem; font-size: 1rem; }
 .btn--sm { padding: 0.4rem 0.8rem; font-size: 0.78rem; }
-.btn--connect { padding: 0.6rem 1.1rem; }
+.btn--connect    { padding: 0.6rem 1.1rem; }
+.btn--disconnect {
+  padding: 0.35rem 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 6px;
+  background: rgba(255,255,255,0.08);
+  color: #ccc;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  white-space: nowrap;
+}
+.btn--disconnect:hover {
+  background: rgba(239,68,68,0.18);
+  border-color: rgba(239,68,68,0.5);
+  color: #f87171;
+}
 .btn--verify  { align-self: flex-end; flex-shrink: 0; }
 
 /* ─────────────────────────────────────────────

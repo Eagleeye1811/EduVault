@@ -13,20 +13,25 @@ export declare namespace EduVaultSBT {
     }
 
   export interface EduVaultSBTInterface extends Interface {
-    getFunction(nameOrSignature: "admin" | "certificates" | "employerVerify" | "getStudentTokens" | "getTotalCertificates" | "institutions" | "isAuthorizedInstitution" | "issueCertificate" | "ownerOf" | "registerInstitution" | "revokeCertificate" | "studentTokens" | "tokenCounter" | "transfer" | "verificationLog" | "verifyCertificate"): FunctionFragment;
+    getFunction(nameOrSignature: "addAdmin" | "admin" | "adminCount" | "admins" | "certificates" | "employerVerify" | "getStudentTokens" | "getTotalCertificates" | "institutions" | "isAdmin" | "isAuthorizedInstitution" | "issueCertificate" | "ownerOf" | "registerInstitution" | "removeAdmin" | "revokeCertificate" | "studentTokens" | "tokenCounter" | "transfer" | "verificationLog" | "verifyCertificate"): FunctionFragment;
 
-    getEvent(nameOrSignatureOrTopic: "CertificateIssued" | "CertificateRevoked" | "CertificateVerified" | "InstitutionRegistered"): EventFragment;
+    getEvent(nameOrSignatureOrTopic: "AdminAdded" | "AdminRemoved" | "CertificateIssued" | "CertificateRevoked" | "CertificateVerified" | "InstitutionRegistered"): EventFragment;
 
-    encodeFunctionData(functionFragment: 'admin', values?: undefined): string;
+    encodeFunctionData(functionFragment: 'addAdmin', values: [AddressLike]): string;
+encodeFunctionData(functionFragment: 'admin', values?: undefined): string;
+encodeFunctionData(functionFragment: 'adminCount', values?: undefined): string;
+encodeFunctionData(functionFragment: 'admins', values: [AddressLike]): string;
 encodeFunctionData(functionFragment: 'certificates', values: [BigNumberish]): string;
 encodeFunctionData(functionFragment: 'employerVerify', values: [BigNumberish]): string;
 encodeFunctionData(functionFragment: 'getStudentTokens', values: [AddressLike]): string;
 encodeFunctionData(functionFragment: 'getTotalCertificates', values?: undefined): string;
 encodeFunctionData(functionFragment: 'institutions', values: [AddressLike]): string;
+encodeFunctionData(functionFragment: 'isAdmin', values: [AddressLike]): string;
 encodeFunctionData(functionFragment: 'isAuthorizedInstitution', values: [AddressLike]): string;
 encodeFunctionData(functionFragment: 'issueCertificate', values: [AddressLike, string, string, string]): string;
 encodeFunctionData(functionFragment: 'ownerOf', values: [BigNumberish]): string;
 encodeFunctionData(functionFragment: 'registerInstitution', values: [AddressLike, string]): string;
+encodeFunctionData(functionFragment: 'removeAdmin', values: [AddressLike]): string;
 encodeFunctionData(functionFragment: 'revokeCertificate', values: [BigNumberish]): string;
 encodeFunctionData(functionFragment: 'studentTokens', values: [AddressLike, BigNumberish]): string;
 encodeFunctionData(functionFragment: 'tokenCounter', values?: undefined): string;
@@ -34,16 +39,21 @@ encodeFunctionData(functionFragment: 'transfer', values: [AddressLike, BigNumber
 encodeFunctionData(functionFragment: 'verificationLog', values: [AddressLike, BigNumberish]): string;
 encodeFunctionData(functionFragment: 'verifyCertificate', values: [BigNumberish]): string;
 
-    decodeFunctionResult(functionFragment: 'admin', data: BytesLike): Result;
+    decodeFunctionResult(functionFragment: 'addAdmin', data: BytesLike): Result;
+decodeFunctionResult(functionFragment: 'admin', data: BytesLike): Result;
+decodeFunctionResult(functionFragment: 'adminCount', data: BytesLike): Result;
+decodeFunctionResult(functionFragment: 'admins', data: BytesLike): Result;
 decodeFunctionResult(functionFragment: 'certificates', data: BytesLike): Result;
 decodeFunctionResult(functionFragment: 'employerVerify', data: BytesLike): Result;
 decodeFunctionResult(functionFragment: 'getStudentTokens', data: BytesLike): Result;
 decodeFunctionResult(functionFragment: 'getTotalCertificates', data: BytesLike): Result;
 decodeFunctionResult(functionFragment: 'institutions', data: BytesLike): Result;
+decodeFunctionResult(functionFragment: 'isAdmin', data: BytesLike): Result;
 decodeFunctionResult(functionFragment: 'isAuthorizedInstitution', data: BytesLike): Result;
 decodeFunctionResult(functionFragment: 'issueCertificate', data: BytesLike): Result;
 decodeFunctionResult(functionFragment: 'ownerOf', data: BytesLike): Result;
 decodeFunctionResult(functionFragment: 'registerInstitution', data: BytesLike): Result;
+decodeFunctionResult(functionFragment: 'removeAdmin', data: BytesLike): Result;
 decodeFunctionResult(functionFragment: 'revokeCertificate', data: BytesLike): Result;
 decodeFunctionResult(functionFragment: 'studentTokens', data: BytesLike): Result;
 decodeFunctionResult(functionFragment: 'tokenCounter', data: BytesLike): Result;
@@ -53,6 +63,30 @@ decodeFunctionResult(functionFragment: 'verifyCertificate', data: BytesLike): Re
   }
 
   
+    export namespace AdminAddedEvent {
+      export type InputTuple = [account: AddressLike];
+      export type OutputTuple = [account: string];
+      export interface OutputObject {account: string };
+      export type Event = TypedContractEvent<InputTuple, OutputTuple, OutputObject>
+      export type Filter = TypedDeferredTopicFilter<Event>
+      export type Log = TypedEventLog<Event>
+      export type LogDescription = TypedLogDescription<Event>
+    }
+
+  
+
+    export namespace AdminRemovedEvent {
+      export type InputTuple = [account: AddressLike];
+      export type OutputTuple = [account: string];
+      export interface OutputObject {account: string };
+      export type Event = TypedContractEvent<InputTuple, OutputTuple, OutputObject>
+      export type Filter = TypedDeferredTopicFilter<Event>
+      export type Log = TypedEventLog<Event>
+      export type LogDescription = TypedLogDescription<Event>
+    }
+
+  
+
     export namespace CertificateIssuedEvent {
       export type InputTuple = [tokenId: BigNumberish, student: AddressLike, degree: string, institution: string];
       export type OutputTuple = [tokenId: bigint, student: string, degree: string, institution: string];
@@ -135,9 +169,33 @@ decodeFunctionResult(functionFragment: 'verifyCertificate', data: BytesLike): Re
 
     
     
+    addAdmin: TypedContractMethod<
+      [account: AddressLike, ],
+      [void],
+      'nonpayable'
+    >
+    
+
+    
     admin: TypedContractMethod<
       [],
       [string],
+      'view'
+    >
+    
+
+    
+    adminCount: TypedContractMethod<
+      [],
+      [bigint],
+      'view'
+    >
+    
+
+    
+    admins: TypedContractMethod<
+      [arg0: AddressLike, ],
+      [boolean],
       'view'
     >
     
@@ -183,6 +241,14 @@ decodeFunctionResult(functionFragment: 'verifyCertificate', data: BytesLike): Re
     
 
     
+    isAdmin: TypedContractMethod<
+      [account: AddressLike, ],
+      [boolean],
+      'view'
+    >
+    
+
+    
     isAuthorizedInstitution: TypedContractMethod<
       [addr: AddressLike, ],
       [boolean],
@@ -209,6 +275,14 @@ decodeFunctionResult(functionFragment: 'verifyCertificate', data: BytesLike): Re
     
     registerInstitution: TypedContractMethod<
       [institutionAddr: AddressLike, name: string, ],
+      [void],
+      'nonpayable'
+    >
+    
+
+    
+    removeAdmin: TypedContractMethod<
+      [account: AddressLike, ],
       [void],
       'nonpayable'
     >
@@ -265,9 +339,24 @@ decodeFunctionResult(functionFragment: 'verifyCertificate', data: BytesLike): Re
 
     getFunction<T extends ContractMethod = ContractMethod>(key: string | FunctionFragment): T;
 
-    getFunction(nameOrSignature: 'admin'): TypedContractMethod<
+    getFunction(nameOrSignature: 'addAdmin'): TypedContractMethod<
+      [account: AddressLike, ],
+      [void],
+      'nonpayable'
+    >;
+getFunction(nameOrSignature: 'admin'): TypedContractMethod<
       [],
       [string],
+      'view'
+    >;
+getFunction(nameOrSignature: 'adminCount'): TypedContractMethod<
+      [],
+      [bigint],
+      'view'
+    >;
+getFunction(nameOrSignature: 'admins'): TypedContractMethod<
+      [arg0: AddressLike, ],
+      [boolean],
       'view'
     >;
 getFunction(nameOrSignature: 'certificates'): TypedContractMethod<
@@ -295,6 +384,11 @@ getFunction(nameOrSignature: 'institutions'): TypedContractMethod<
       [[string, boolean, bigint] & {name: string, isAuthorized: boolean, registeredAt: bigint }],
       'view'
     >;
+getFunction(nameOrSignature: 'isAdmin'): TypedContractMethod<
+      [account: AddressLike, ],
+      [boolean],
+      'view'
+    >;
 getFunction(nameOrSignature: 'isAuthorizedInstitution'): TypedContractMethod<
       [addr: AddressLike, ],
       [boolean],
@@ -312,6 +406,11 @@ getFunction(nameOrSignature: 'ownerOf'): TypedContractMethod<
     >;
 getFunction(nameOrSignature: 'registerInstitution'): TypedContractMethod<
       [institutionAddr: AddressLike, name: string, ],
+      [void],
+      'nonpayable'
+    >;
+getFunction(nameOrSignature: 'removeAdmin'): TypedContractMethod<
+      [account: AddressLike, ],
       [void],
       'nonpayable'
     >;
@@ -346,13 +445,23 @@ getFunction(nameOrSignature: 'verifyCertificate'): TypedContractMethod<
       'view'
     >;
 
-    getEvent(key: 'CertificateIssued'): TypedContractEvent<CertificateIssuedEvent.InputTuple, CertificateIssuedEvent.OutputTuple, CertificateIssuedEvent.OutputObject>;
+    getEvent(key: 'AdminAdded'): TypedContractEvent<AdminAddedEvent.InputTuple, AdminAddedEvent.OutputTuple, AdminAddedEvent.OutputObject>;
+getEvent(key: 'AdminRemoved'): TypedContractEvent<AdminRemovedEvent.InputTuple, AdminRemovedEvent.OutputTuple, AdminRemovedEvent.OutputObject>;
+getEvent(key: 'CertificateIssued'): TypedContractEvent<CertificateIssuedEvent.InputTuple, CertificateIssuedEvent.OutputTuple, CertificateIssuedEvent.OutputObject>;
 getEvent(key: 'CertificateRevoked'): TypedContractEvent<CertificateRevokedEvent.InputTuple, CertificateRevokedEvent.OutputTuple, CertificateRevokedEvent.OutputObject>;
 getEvent(key: 'CertificateVerified'): TypedContractEvent<CertificateVerifiedEvent.InputTuple, CertificateVerifiedEvent.OutputTuple, CertificateVerifiedEvent.OutputObject>;
 getEvent(key: 'InstitutionRegistered'): TypedContractEvent<InstitutionRegisteredEvent.InputTuple, InstitutionRegisteredEvent.OutputTuple, InstitutionRegisteredEvent.OutputObject>;
 
     filters: {
       
+      'AdminAdded(address)': TypedContractEvent<AdminAddedEvent.InputTuple, AdminAddedEvent.OutputTuple, AdminAddedEvent.OutputObject>;
+      AdminAdded: TypedContractEvent<AdminAddedEvent.InputTuple, AdminAddedEvent.OutputTuple, AdminAddedEvent.OutputObject>;
+    
+
+      'AdminRemoved(address)': TypedContractEvent<AdminRemovedEvent.InputTuple, AdminRemovedEvent.OutputTuple, AdminRemovedEvent.OutputObject>;
+      AdminRemoved: TypedContractEvent<AdminRemovedEvent.InputTuple, AdminRemovedEvent.OutputTuple, AdminRemovedEvent.OutputObject>;
+    
+
       'CertificateIssued(uint256,address,string,string)': TypedContractEvent<CertificateIssuedEvent.InputTuple, CertificateIssuedEvent.OutputTuple, CertificateIssuedEvent.OutputObject>;
       CertificateIssued: TypedContractEvent<CertificateIssuedEvent.InputTuple, CertificateIssuedEvent.OutputTuple, CertificateIssuedEvent.OutputObject>;
     

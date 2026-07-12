@@ -21,6 +21,11 @@ describe("EduVaultSBT", function () {
       expect(await contract.admin()).to.equal(admin.address);
     });
 
+    it("marks the deployer as an admin and sets adminCount to 1", async function () {
+      expect(await contract.isAdmin(admin.address)).to.be.true;
+      expect(await contract.adminCount()).to.equal(1);
+    });
+
     it("initializes tokenCounter to 0", async function () {
       expect(await contract.getTotalCertificates()).to.equal(0);
     });
@@ -205,6 +210,83 @@ describe("EduVaultSBT", function () {
     it("reverts if called by non-admin", async function () {
       await expect(
         contract.connect(other).registerInstitution(institution.address, "MIT")
+      ).to.be.revertedWith("EduVault: caller is not the admin");
+    });
+  });
+
+  // ─────────────────────────────────────────────
+  // Admin management
+  // ─────────────────────────────────────────────
+
+  describe("Admin management", function () {
+    it("grants admin privileges via addAdmin", async function () {
+      await contract.addAdmin(other.address);
+      expect(await contract.isAdmin(other.address)).to.be.true;
+      expect(await contract.adminCount()).to.equal(2);
+    });
+
+    it("emits AdminAdded event", async function () {
+      await expect(contract.addAdmin(other.address))
+        .to.emit(contract, "AdminAdded")
+        .withArgs(other.address);
+    });
+
+    it("allows a newly added admin to call admin-only functions", async function () {
+      await contract.addAdmin(other.address);
+      await contract
+        .connect(other)
+        .issueCertificate(student.address, "Alice", "B.Sc CS", "MIT");
+      expect(await contract.getTotalCertificates()).to.equal(1);
+    });
+
+    it("reverts addAdmin if called by non-admin", async function () {
+      await expect(
+        contract.connect(other).addAdmin(student.address)
+      ).to.be.revertedWith("EduVault: caller is not the admin");
+    });
+
+    it("reverts addAdmin for zero address", async function () {
+      await expect(
+        contract.addAdmin(ethers.ZeroAddress)
+      ).to.be.revertedWith("EduVault: invalid address");
+    });
+
+    it("reverts addAdmin if account is already an admin", async function () {
+      await expect(contract.addAdmin(admin.address)).to.be.revertedWith(
+        "EduVault: already an admin"
+      );
+    });
+
+    it("revokes admin privileges via removeAdmin", async function () {
+      await contract.addAdmin(other.address);
+      await contract.removeAdmin(other.address);
+      expect(await contract.isAdmin(other.address)).to.be.false;
+      expect(await contract.adminCount()).to.equal(1);
+    });
+
+    it("emits AdminRemoved event", async function () {
+      await contract.addAdmin(other.address);
+      await expect(contract.removeAdmin(other.address))
+        .to.emit(contract, "AdminRemoved")
+        .withArgs(other.address);
+    });
+
+    it("reverts removeAdmin if account is not an admin", async function () {
+      await expect(contract.removeAdmin(other.address)).to.be.revertedWith(
+        "EduVault: not an admin"
+      );
+    });
+
+    it("reverts removeAdmin when removing the last admin", async function () {
+      await expect(contract.removeAdmin(admin.address)).to.be.revertedWith(
+        "EduVault: cannot remove the last admin"
+      );
+    });
+
+    it("reverts removeAdmin if called by non-admin", async function () {
+      await contract.addAdmin(other.address);
+      await expect(
+        contract.connect(student).removeAdmin(other.address)
       ).to.be.revertedWith("EduVault: caller is not the admin");
     });
   });

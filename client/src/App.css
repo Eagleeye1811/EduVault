@@ -491,6 +491,12 @@ code {
 
 .form__input::placeholder { color: var(--text-muted); }
 
+.form__hint {
+  margin-top: 0.35rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
 .form__input:focus {
   border-color: var(--border-focus);
   box-shadow: 0 0 0 3px var(--accent-glow);

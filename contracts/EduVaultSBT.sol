@@ -7,7 +7,7 @@ pragma solidity ^0.8.19;
  *         Tokens are non-transferable by design — they are permanently bound
  *         to the recipient's wallet address.
  * @dev Deploy via Remix IDE + MetaMask Injected Provider on Sepolia Testnet.
- *      Deployed at: 0x42dBc27eaA3BCAE84E099689a30c5BD79f13270F (Sepolia)
+ *      Deployed at: 0x8Ac08b558854449DAfd1c77BC12a015Ab9B739F1 (Sepolia)
  */
 contract EduVaultSBT {
     // ─────────────────────────────────────────────
@@ -16,6 +16,7 @@ contract EduVaultSBT {
 
     address public admin;
     uint256 public tokenCounter;
+    uint256 public adminCount;
 
     // ─────────────────────────────────────────────
     // Structs
@@ -44,6 +45,7 @@ contract EduVaultSBT {
     mapping(uint256 => address)                  public ownerOf;
     mapping(address => uint256[])                public studentTokens;
     mapping(address => Institution)              public institutions;
+    mapping(address => bool)                     public admins;
     /// @dev verificationLog[employer][tokenId] = timestamp of last verification
     mapping(address => mapping(uint256 => uint256)) public verificationLog;
 
@@ -71,12 +73,15 @@ contract EduVaultSBT {
         string          name
     );
 
+    event AdminAdded(address indexed account);
+    event AdminRemoved(address indexed account);
+
     // ─────────────────────────────────────────────
     // Modifiers
     // ─────────────────────────────────────────────
 
     modifier onlyAdmin() {
-        require(msg.sender == admin, "EduVault: caller is not the admin");
+        require(admins[msg.sender], "EduVault: caller is not the admin");
         _;
     }
 
@@ -86,7 +91,50 @@ contract EduVaultSBT {
 
     constructor() {
         admin = msg.sender;
+        admins[msg.sender] = true;
+        adminCount = 1;
         tokenCounter = 0;
+    }
+
+    // ─────────────────────────────────────────────
+    // Admin Management
+    // ─────────────────────────────────────────────
+
+    /**
+     * @notice Grants admin privileges to another wallet address.
+     * @dev Only callable by an existing admin.
+     */
+    function addAdmin(address account) external onlyAdmin {
+        require(account != address(0), "EduVault: invalid address");
+        require(!admins[account], "EduVault: already an admin");
+
+        admins[account] = true;
+        adminCount++;
+
+        emit AdminAdded(account);
+    }
+
+    /**
+     * @notice Revokes admin privileges from a wallet address.
+     * @dev Only callable by an existing admin. The last remaining admin
+     *      cannot be removed, to prevent the contract from being left
+     *      without any admin.
+     */
+    function removeAdmin(address account) external onlyAdmin {
+        require(admins[account], "EduVault: not an admin");
+        require(adminCount > 1, "EduVault: cannot remove the last admin");
+
+        admins[account] = false;
+        adminCount--;
+
+        emit AdminRemoved(account);
+    }
+
+    /**
+     * @notice Returns whether an address currently holds admin privileges.
+     */
+    function isAdmin(address account) external view returns (bool) {
+        return admins[account];
     }
 
     // ─────────────────────────────────────────────

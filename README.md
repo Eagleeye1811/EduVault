@@ -10,7 +10,7 @@ EduVault is a full-stack Web3 decentralised application that issues, manages, an
 
 | Field | Value |
 |---|---|
-| **Contract Address** | `0x42dBc27eaA3BCAE84E099689a30c5BD79f13270F` |
+| **Contract Address** | `0x8Ac08b558854449DAfd1c77BC12a015Ab9B739F1` |
 | **Deployer Address** | `0xE896A460b10f93FF1b8A512E7f54092c85bA3f4e` |
 | **Deployment Tx Hash** | `0xcf359c5ad635e462251eb8b8e6757ad9fb59b252fe0315fc9515b30909459d10` |
 | **Network** | Sepolia Testnet (chainId `11155111`) |
@@ -20,7 +20,7 @@ EduVault is a full-stack Web3 decentralised application that issues, manages, an
 | **ethers.js** | v6 |
 
 **Etherscan Links**
-- Contract: https://sepolia.etherscan.io/address/0x42dBc27eaA3BCAE84E099689a30c5BD79f13270F
+- Contract: https://sepolia.etherscan.io/address/0x8Ac08b558854449DAfd1c77BC12a015Ab9B739F1
 - Deployment Tx: https://sepolia.etherscan.io/tx/0xcf359c5ad635e462251eb8b8e6757ad9fb59b252fe0315fc9515b30909459d10
 
 ---
@@ -153,7 +153,7 @@ The app will open at `http://localhost:3000`. Connect MetaMask — it will autom
 The `.env` file in `client/` pre-configures the deployed contract:
 
 ```
-REACT_APP_CONTRACT_ADDRESS=0x42dBc27eaA3BCAE84E099689a30c5BD79f13270F
+REACT_APP_CONTRACT_ADDRESS=0x8Ac08b558854449DAfd1c77BC12a015Ab9B739F1
 REACT_APP_CHAIN_ID=11155111
 ```
 

@@ -6,6 +6,7 @@ import VerifyCertificate  from "./components/VerifyCertificate";
 import EmployerVerify     from "./components/EmployerVerify";
 import StudentPortfolio   from "./components/StudentPortfolio";
 import RegisterInstitution from "./components/RegisterInstitution";
+import ManageAdmins       from "./components/ManageAdmins";
 import TransferTest       from "./components/TransferTest";
 import "./App.css";
 
@@ -19,16 +20,15 @@ const TABS = [
   { id: "transfer",    label: "🔒 Transfer Test",   adminOnly: false },
   { id: "issue",       label: "🎓 Issue",           adminOnly: true  },
   { id: "institution", label: "🏛️ Institutions",    adminOnly: true  },
+  { id: "admins",      label: "👑 Admins",          adminOnly: true  },
 ];
 
 export default function App() {
   const [wallet,     setWallet]     = useState(null);   // { provider, signer, address, balance, chainId }
-  const [admin,      setAdmin]      = useState("");
+  const [isAdmin,    setIsAdmin]    = useState(false);
   const [connecting, setConnecting] = useState(false);
   const [activeTab,  setActiveTab]  = useState("verify");
   const [globalError, setGlobalError] = useState("");
-
-  const isAdmin = wallet?.address?.toLowerCase() === admin?.toLowerCase();
 
   // ─────────────────────────────────────────────
   // Wallet connection
@@ -36,7 +36,7 @@ export default function App() {
 
   const handleDisconnect = useCallback(() => {
     setWallet(null);
-    setAdmin("");
+    setIsAdmin(false);
     setGlobalError("");
   }, []);
 
@@ -47,10 +47,10 @@ export default function App() {
       const w = await connectWallet();
       setWallet(w);
 
-      // Read admin address from contract
+      // Check admin status for the connected wallet
       const contract = getContract(w.signer);
-      const adminAddr = await contract.admin();
-      setAdmin(adminAddr);
+      const adminStatus = await contract.isAdmin(w.address);
+      setIsAdmin(adminStatus);
     } catch (err) {
       setGlobalError(parseRevertReason(err));
     } finally {
@@ -112,11 +112,11 @@ export default function App() {
           <span className="hero__chip hero__chip--addr">
             Contract:{" "}
             <a
-              href={`https://sepolia.etherscan.io/address/${process.env.REACT_APP_CONTRACT_ADDRESS || "0x42dBc27eaA3BCAE84E099689a30c5BD79f13270F"}`}
+              href={`https://sepolia.etherscan.io/address/${process.env.REACT_APP_CONTRACT_ADDRESS || "0x8Ac08b558854449DAfd1c77BC12a015Ab9B739F1"}`}
               target="_blank"
               rel="noreferrer"
             >
-              {process.env.REACT_APP_CONTRACT_ADDRESS || "0x42dBc27eaA3BCAE84E099689a30c5BD79f13270F"}
+              {process.env.REACT_APP_CONTRACT_ADDRESS || "0x8Ac08b558854449DAfd1c77BC12a015Ab9B739F1"}
             </a>
           </span>
           <span className="hero__chip">Solidity 0.8.19</span>
@@ -208,6 +208,9 @@ export default function App() {
             {activeTab === "institution" && isAdmin && (
               <RegisterInstitution signer={wallet.signer} />
             )}
+            {activeTab === "admins" && isAdmin && (
+              <ManageAdmins signer={wallet.signer} walletAddress={wallet.address} />
+            )}
           </div>
         </div>
       )}
@@ -217,7 +220,7 @@ export default function App() {
         <p>
           EduVault · Experiment 8 · Deployed on{" "}
           <a
-            href="https://sepolia.etherscan.io/address/0x42dBc27eaA3BCAE84E099689a30c5BD79f13270F"
+            href="https://sepolia.etherscan.io/address/0x8Ac08b558854449DAfd1c77BC12a015Ab9B739F1"
             target="_blank"
             rel="noreferrer"
           >
